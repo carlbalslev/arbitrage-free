@@ -53,8 +53,6 @@
             border: 1px solid #26262e;
             border-radius: 14px;
             padding: 20px 22px;
-            position: relative;
-            overflow: hidden;
         }
 
         .train-card.first {
@@ -82,7 +80,7 @@
         }
 
         .train-time {
-            font-size: 3.2rem;
+            font-size: 3.4rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             line-height: 1;
@@ -90,13 +88,7 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .train-time.delayed {
-            color: #ff6b6b;
-        }
-
-        .train-time.on-time {
-            color: #6bffb8;
-        }
+        .train-time.delayed { color: #ff6b6b; }
 
         .train-platform {
             display: flex;
@@ -117,25 +109,30 @@
         .platform-number {
             background: #f0f0f2;
             color: #0d0d0f;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             font-weight: 800;
-            padding: 4px 12px;
+            padding: 4px 14px;
             border-radius: 8px;
-            min-width: 48px;
+            min-width: 52px;
             text-align: center;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         .platform-number.rt-changed {
             background: #ffd166;
-            color: #0d0d0f;
+        }
+
+        .train-via {
+            font-size: 0.7rem;
+            color: #3a3a4a;
+            margin-top: 8px;
         }
 
         .train-bottom {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .train-line {
@@ -143,15 +140,13 @@
             color: #5a5a6a;
         }
 
-        .train-status {
-            font-size: 0.75rem;
-        }
-
         .status-delayed {
+            font-size: 0.75rem;
             color: #ff6b6b;
         }
 
         .status-cancelled {
+            font-size: 0.75rem;
             color: #ff4444;
             font-weight: 600;
         }
@@ -160,16 +155,11 @@
             font-size: 0.75rem;
             color: #5a5a6a;
             text-decoration: line-through;
-        }
-
-        .via {
-            font-size: 0.7rem;
-            color: #3a3a4a;
-            margin-top: 6px;
+            margin-left: 4px;
         }
 
         .refresh-bar {
-            margin-top: 20px;
+            margin-top: 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -178,6 +168,24 @@
         .last-updated {
             font-size: 0.7rem;
             color: #3a3a4a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3a3a50;
+            flex-shrink: 0;
+        }
+
+        .dot.live { animation: pulse 2.5s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.3; }
         }
 
         .refresh-btn {
@@ -200,8 +208,7 @@
             background: #18181d;
             border: 1px solid #26262e;
             border-radius: 14px;
-            padding: 20px 22px;
-            height: 112px;
+            height: 118px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -213,102 +220,18 @@
             background: #1d1315;
             border: 1px solid #3d2325;
             border-radius: 14px;
-            padding: 20px 22px;
+            padding: 18px 20px;
             color: #ff8888;
             font-size: 0.85rem;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
-        .error-msg a {
-            color: #aaa;
-            font-size: 0.75rem;
-        }
-
-        .setup {
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid #1e1e24;
-        }
-
-        .setup-label {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #4a4a5a;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .setup-row {
-            display: flex;
-            gap: 8px;
-        }
-
-        .api-input {
-            flex: 1;
-            background: #18181d;
-            border: 1px solid #26262e;
-            border-radius: 8px;
-            color: #c0c0c8;
-            padding: 8px 12px;
+        .error-msg code {
+            font-family: monospace;
             font-size: 0.8rem;
-            outline: none;
-            transition: border-color 0.15s;
-        }
-
-        .api-input:focus {
-            border-color: #3a3a50;
-        }
-
-        .api-input::placeholder {
-            color: #3a3a4a;
-        }
-
-        .save-btn {
-            background: #26262e;
-            border: 1px solid #34343e;
-            border-radius: 8px;
-            color: #9a9aaa;
-            padding: 8px 14px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.15s;
-        }
-
-        .save-btn:hover {
-            background: #2e2e38;
-        }
-
-        .setup-hint {
-            margin-top: 6px;
-            font-size: 0.65rem;
-            color: #3a3a4a;
-        }
-
-        .setup-hint a {
-            color: #4a4a60;
-        }
-
-        .countdown {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #26262e;
-            margin-right: 6px;
-            vertical-align: middle;
-        }
-
-        .countdown.active {
-            background: #3a3a50;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+            background: #2a1a1c;
+            padding: 2px 6px;
+            border-radius: 4px;
         }
     </style>
 </head>
@@ -326,96 +249,20 @@
 
     <div class="refresh-bar">
         <span class="last-updated">
-            <span class="countdown" id="dot"></span>
+            <span class="dot" id="dot"></span>
             <span id="updated-text">Opdaterer&hellip;</span>
         </span>
-        <button class="refresh-btn" onclick="fetchDepartures()">Opdater</button>
-    </div>
-
-    <div class="setup">
-        <label class="setup-label">Rejseplanen API-nøgle</label>
-        <div class="setup-row">
-            <input type="password" class="api-input" id="apiKey" placeholder="Indsæt din accessId her" />
-            <button class="save-btn" onclick="saveKey()">Gem</button>
-        </div>
-        <p class="setup-hint">
-            Gratis nøgle fra <a href="https://labs.rejseplanen.dk" target="_blank">labs.rejseplanen.dk</a>
-        </p>
+        <button class="refresh-btn" onclick="fetchDepartures()">Opdater nu</button>
     </div>
 </div>
 
 <script>
-    const STATION_ID  = '8600626';   // Kobenhavn H
-    const DIRECTION   = 'Helsingør'; // filter on direction field
-    const REFRESH_SEC = 30;
+    const DIRECTION   = 'Helsingør';
+    const REFRESH_MS  = 30_000;
 
-    const apiKeyEl   = document.getElementById('apiKey');
-    const trainsEl   = document.getElementById('trains');
-    const updatedEl  = document.getElementById('updated-text');
-    const dotEl      = document.getElementById('dot');
-
-    let refreshTimer = null;
-    let countdownTimer = null;
-    let nextRefresh = 0;
-
-    // Restore saved key
-    const saved = localStorage.getItem('rp_api_key');
-    if (saved) apiKeyEl.value = saved;
-
-    function saveKey() {
-        const k = apiKeyEl.value.trim();
-        localStorage.setItem('rp_api_key', k);
-        fetchDepartures();
-    }
-
-    function fmt(timeStr, dateStr) {
-        // timeStr is "HH:MM" from the API
-        return timeStr;
-    }
-
-    function renderCard(dep, index) {
-        const scheduled = dep.time;
-        const rt        = dep.rtTime;
-        const cancelled = dep.cancelled === 'true' || dep.cancelled === true;
-        const delayed   = rt && rt !== scheduled;
-        const displayTime = rt || scheduled;
-
-        const track   = dep.rtTrack || dep.track || '–';
-        const trackChanged = dep.rtTrack && dep.track && dep.rtTrack !== dep.track;
-
-        let timeClass = '';
-        if (cancelled) timeClass = '';
-        else if (delayed) timeClass = 'delayed';
-
-        let statusHtml = '';
-        if (cancelled) {
-            statusHtml = '<span class="status-cancelled">Aflyst</span>';
-        } else if (delayed) {
-            statusHtml = `<span class="status-delayed">+${minutesDiff(scheduled, rt)} min</span>
-                          <span class="scheduled-time">&nbsp;${scheduled}</span>`;
-        }
-
-        const platformHtml = track !== '–'
-            ? `<div class="train-platform">
-                 <span class="platform-label">Spor</span>
-                 <span class="platform-number ${trackChanged ? 'rt-changed' : ''}">${track}</span>
-               </div>`
-            : '';
-
-        return `
-            <div class="train-card ${index === 0 ? 'first' : ''} ${cancelled ? 'cancelled' : ''}">
-                <div class="train-label">${index === 0 ? 'Næste afgang' : 'Derefter'}</div>
-                <div class="train-top">
-                    <div class="train-time ${timeClass}">${displayTime}</div>
-                    ${platformHtml}
-                </div>
-                <div class="via">mod Helsingør via Humlebæk</div>
-                <div class="train-bottom">
-                    <div class="train-line">${dep.name || ''}</div>
-                    <div class="train-status">${statusHtml}</div>
-                </div>
-            </div>`;
-    }
+    const trainsEl  = document.getElementById('trains');
+    const updatedEl = document.getElementById('updated-text');
+    const dotEl     = document.getElementById('dot');
 
     function minutesDiff(from, to) {
         const [fh, fm] = from.split(':').map(Number);
@@ -423,70 +270,87 @@
         return Math.max(0, (th * 60 + tm) - (fh * 60 + fm));
     }
 
-    async function fetchDepartures() {
-        clearInterval(countdownTimer);
-        dotEl.classList.remove('active');
+    function renderCard(dep, index) {
+        const scheduled  = dep.time;
+        const rt         = dep.rtTime;
+        const cancelled  = String(dep.cancelled) === 'true';
+        const delayed    = !cancelled && rt && rt !== scheduled;
+        const displayTime = rt || scheduled;
 
-        const apiKey = (localStorage.getItem('rp_api_key') || '').trim();
-        if (!apiKey) {
-            trainsEl.innerHTML = `
-                <div class="error-msg">
-                    Ingen API-nøgle. Registrer dig gratis på
-                    <a href="https://labs.rejseplanen.dk" target="_blank">labs.rejseplanen.dk</a>
-                    og indsæt din accessId nedenfor.
-                </div>`;
-            updatedEl.textContent = '–';
-            return;
+        const track        = dep.rtTrack || dep.track || null;
+        const trackChanged = dep.rtTrack && dep.track && dep.rtTrack !== dep.track;
+
+        const timeClass = delayed ? 'delayed' : '';
+
+        let statusHtml = '';
+        if (cancelled) {
+            statusHtml = '<span class="status-cancelled">Aflyst</span>';
+        } else if (delayed) {
+            const diff = minutesDiff(scheduled, rt);
+            statusHtml = `<span class="status-delayed">+${diff} min</span><span class="scheduled-time">${scheduled}</span>`;
         }
 
-        const url = `https://www.rejseplanen.dk/api/departureBoard` +
-            `?accessId=${encodeURIComponent(apiKey)}` +
-            `&id=${STATION_ID}` +
-            `&maxJourneys=40` +
-            `&useTrain=1&useBus=0&useMetro=0` +
-            `&format=json` +
-            `&duration=120`;
+        const platformHtml = track
+            ? `<div class="train-platform">
+                 <div class="platform-label">Spor</div>
+                 <div class="platform-number${trackChanged ? ' rt-changed' : ''}">${track}</div>
+               </div>`
+            : '';
+
+        return `
+            <div class="train-card${index === 0 ? ' first' : ''}${cancelled ? ' cancelled' : ''}">
+                <div class="train-label">${index === 0 ? 'Næste afgang' : 'Derefter'}</div>
+                <div class="train-top">
+                    <div class="train-time ${timeClass}">${displayTime}</div>
+                    ${platformHtml}
+                </div>
+                <div class="train-via">mod Helsingør via Humlebæk</div>
+                <div class="train-bottom">
+                    <span class="train-line">${dep.name || ''}</span>
+                    <span>${statusHtml}</span>
+                </div>
+            </div>`;
+    }
+
+    async function fetchDepartures() {
+        dotEl.classList.remove('live');
 
         try {
-            const resp = await fetch(url);
-            if (resp.status === 401 || resp.status === 403) throw new Error('Ugyldig API-nøgle (401/403)');
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-
+            const resp = await fetch('/api/departures');
             const data = await resp.json();
+
+            if (data.error) throw new Error(data.error);
 
             const raw = data?.DepartureBoard?.Departure;
             if (!raw) throw new Error('Uventet svar fra API');
 
-            const all = (Array.isArray(raw) ? raw : [raw])
-                .filter(d => d.direction && d.direction.includes(DIRECTION));
+            const deps = (Array.isArray(raw) ? raw : [raw])
+                .filter(d => d.direction && d.direction.includes(DIRECTION))
+                .slice(0, 2);
 
-            if (all.length === 0) {
-                trainsEl.innerHTML = `<div class="error-msg">Ingen afgange mod Helsingør fundet i de næste 2 timer.</div>`;
+            if (deps.length === 0) {
+                trainsEl.innerHTML = '<div class="error-msg">Ingen afgange mod Helsingør fundet i de næste 2 timer.</div>';
             } else {
-                const shown = all.slice(0, 2);
-                trainsEl.innerHTML = shown.map((dep, i) => renderCard(dep, i)).join('');
+                trainsEl.innerHTML = deps.map((d, i) => renderCard(d, i)).join('');
             }
 
             const now = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            updatedEl.textContent = `Opdateret ${now}`;
-
-            // Countdown to next refresh
-            nextRefresh = Date.now() + REFRESH_SEC * 1000;
-            dotEl.classList.add('active');
-            countdownTimer = setInterval(() => {
-                const sec = Math.max(0, Math.round((nextRefresh - Date.now()) / 1000));
-                if (sec <= 0) clearInterval(countdownTimer);
-            }, 1000);
+            updatedEl.textContent = `Sidst opdateret ${now}`;
+            dotEl.classList.add('live');
 
         } catch (err) {
-            trainsEl.innerHTML = `<div class="error-msg">Fejl: ${err.message}</div>`;
-            updatedEl.textContent = 'Fejl ved opdatering';
+            trainsEl.innerHTML = `
+                <div class="error-msg">
+                    ${err.message}<br><br>
+                    Start serveren med:<br>
+                    <code>REJSEPLANEN_API_KEY=din_nøgle python3 server.py</code>
+                </div>`;
+            updatedEl.textContent = 'Fejl';
         }
     }
 
-    // Initial load + auto-refresh
     fetchDepartures();
-    refreshTimer = setInterval(fetchDepartures, REFRESH_SEC * 1000);
+    setInterval(fetchDepartures, REFRESH_MS);
 </script>
 </body>
 </html>
