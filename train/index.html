@@ -18,14 +18,9 @@
             padding: 24px;
         }
 
-        .container {
-            width: 100%;
-            max-width: 420px;
-        }
+        .container { width: 100%; max-width: 420px; }
 
-        .header {
-            margin-bottom: 28px;
-        }
+        .header { margin-bottom: 28px; }
 
         .header-route {
             font-size: 0.7rem;
@@ -42,11 +37,7 @@
             color: #f0f0f2;
         }
 
-        .trains {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .trains { display: flex; flex-direction: column; gap: 12px; }
 
         .train-card {
             background: #18181d;
@@ -55,13 +46,8 @@
             padding: 20px 22px;
         }
 
-        .train-card.first {
-            border-color: #3a3a46;
-        }
-
-        .train-card.cancelled {
-            opacity: 0.5;
-        }
+        .train-card.first { border-color: #3a3a46; }
+        .train-card.cancelled { opacity: 0.5; }
 
         .train-label {
             font-size: 0.65rem;
@@ -118,9 +104,7 @@
             line-height: 1.5;
         }
 
-        .platform-number.rt-changed {
-            background: #ffd166;
-        }
+        .platform-number.rt-changed { background: #ffd166; }
 
         .train-via {
             font-size: 0.7rem;
@@ -135,28 +119,11 @@
             margin-top: 10px;
         }
 
-        .train-line {
-            font-size: 0.8rem;
-            color: #5a5a6a;
-        }
+        .train-line { font-size: 0.8rem; color: #5a5a6a; }
 
-        .status-delayed {
-            font-size: 0.75rem;
-            color: #ff6b6b;
-        }
-
-        .status-cancelled {
-            font-size: 0.75rem;
-            color: #ff4444;
-            font-weight: 600;
-        }
-
-        .scheduled-time {
-            font-size: 0.75rem;
-            color: #5a5a6a;
-            text-decoration: line-through;
-            margin-left: 4px;
-        }
+        .status-delayed { font-size: 0.75rem; color: #ff6b6b; }
+        .status-cancelled { font-size: 0.75rem; color: #ff4444; font-weight: 600; }
+        .scheduled-time { font-size: 0.75rem; color: #5a5a6a; text-decoration: line-through; margin-left: 4px; }
 
         .refresh-bar {
             margin-top: 18px;
@@ -174,8 +141,7 @@
         }
 
         .dot {
-            width: 7px;
-            height: 7px;
+            width: 7px; height: 7px;
             border-radius: 50%;
             background: #3a3a50;
             flex-shrink: 0;
@@ -196,12 +162,6 @@
             border-radius: 6px;
             font-size: 0.7rem;
             cursor: pointer;
-            transition: border-color 0.15s, color 0.15s;
-        }
-
-        .refresh-btn:hover {
-            border-color: #4a4a5a;
-            color: #9a9aaa;
         }
 
         .loading-card {
@@ -226,48 +186,130 @@
             line-height: 1.6;
         }
 
-        .error-msg code {
-            font-family: monospace;
-            font-size: 0.8rem;
-            background: #2a1a1c;
-            padding: 2px 6px;
-            border-radius: 4px;
+        /* API key setup screen */
+        .setup-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
         }
+
+        .setup-card {
+            background: #18181d;
+            border: 1px solid #26262e;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .setup-card h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #c0c0c8;
+            margin-bottom: 10px;
+        }
+
+        .setup-card p {
+            font-size: 0.82rem;
+            color: #5a5a6a;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .setup-card a { color: #7a7a9a; }
+
+        .api-input {
+            width: 100%;
+            background: #0d0d0f;
+            border: 1px solid #2e2e38;
+            border-radius: 8px;
+            color: #d0d0d8;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .api-input:focus { border-color: #4a4a60; }
+        .api-input::placeholder { color: #3a3a4a; }
+
+        .save-btn {
+            width: 100%;
+            background: #26262e;
+            border: 1px solid #3a3a46;
+            border-radius: 8px;
+            color: #c0c0c8;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-btn:active { background: #2e2e38; }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <div class="header-route">Kystbanen · Kobenhavn H</div>
-        <div class="header-title">Næste tog mod Helsingør</div>
-    </div>
-
-    <div id="trains" class="trains">
-        <div class="loading-card">Henter afgange&hellip;</div>
-        <div class="loading-card"></div>
-    </div>
-
-    <div class="refresh-bar">
-        <span class="last-updated">
-            <span class="dot" id="dot"></span>
-            <span id="updated-text">Opdaterer&hellip;</span>
-        </span>
-        <button class="refresh-btn" onclick="fetchDepartures()">Opdater nu</button>
-    </div>
-</div>
+<div class="container" id="app"></div>
 
 <script>
-    const DIRECTION   = 'Helsingør';
-    const REFRESH_MS  = 30_000;
+    const STATION_ID = '8600626';  // Kobenhavn H
+    const DIRECTION  = 'Helsingør';
+    const REFRESH_MS = 30_000;
+    const KEY_STORE  = 'rp_api_key';
 
-    const trainsEl  = document.getElementById('trains');
-    const updatedEl = document.getElementById('updated-text');
-    const dotEl     = document.getElementById('dot');
+    const app = document.getElementById('app');
 
     function minutesDiff(from, to) {
         const [fh, fm] = from.split(':').map(Number);
         const [th, tm] = to.split(':').map(Number);
         return Math.max(0, (th * 60 + tm) - (fh * 60 + fm));
+    }
+
+    function renderSetup() {
+        app.innerHTML = `
+            <div class="header">
+                <div class="header-route">Kystbanen · Kobenhavn H</div>
+                <div class="header-title">Næste tog mod Helsingør</div>
+            </div>
+            <div class="setup-screen">
+                <div class="setup-card">
+                    <h2>Første gang</h2>
+                    <p>
+                        Appen bruger Rejseplanens API. Du skal bruge en gratis adgangsnøgle
+                        fra <a href="https://labs.rejseplanen.dk" target="_blank">labs.rejseplanen.dk</a>
+                        — registrer dig og kopiér din <em>accessId</em>.
+                        Nøglen gemmes i din browser og bedes kun én gang.
+                    </p>
+                    <input class="api-input" id="keyInput" type="text"
+                           placeholder="Indsæt accessId her" autocomplete="off" />
+                    <button class="save-btn" onclick="saveKey()">Gem og åbn tavlen</button>
+                </div>
+            </div>`;
+    }
+
+    function saveKey() {
+        const k = document.getElementById('keyInput').value.trim();
+        if (!k) return;
+        localStorage.setItem(KEY_STORE, k);
+        renderBoard();
+        fetchDepartures();
+    }
+
+    function renderBoard() {
+        app.innerHTML = `
+            <div class="header">
+                <div class="header-route">Kystbanen · Kobenhavn H</div>
+                <div class="header-title">Næste tog mod Helsingør</div>
+            </div>
+            <div id="trains" class="trains">
+                <div class="loading-card">Henter afgange&hellip;</div>
+                <div class="loading-card"></div>
+            </div>
+            <div class="refresh-bar">
+                <span class="last-updated">
+                    <span class="dot" id="dot"></span>
+                    <span id="updated-text">Opdaterer&hellip;</span>
+                </span>
+                <button class="refresh-btn" onclick="fetchDepartures()">Opdater nu</button>
+            </div>`;
     }
 
     function renderCard(dep, index) {
@@ -279,8 +321,6 @@
 
         const track        = dep.rtTrack || dep.track || null;
         const trackChanged = dep.rtTrack && dep.track && dep.rtTrack !== dep.track;
-
-        const timeClass = delayed ? 'delayed' : '';
 
         let statusHtml = '';
         if (cancelled) {
@@ -301,7 +341,7 @@
             <div class="train-card${index === 0 ? ' first' : ''}${cancelled ? ' cancelled' : ''}">
                 <div class="train-label">${index === 0 ? 'Næste afgang' : 'Derefter'}</div>
                 <div class="train-top">
-                    <div class="train-time ${timeClass}">${displayTime}</div>
+                    <div class="train-time${delayed ? ' delayed' : ''}">${displayTime}</div>
                     ${platformHtml}
                 </div>
                 <div class="train-via">mod Helsingør via Humlebæk</div>
@@ -313,14 +353,34 @@
     }
 
     async function fetchDepartures() {
-        dotEl.classList.remove('live');
+        const trainsEl  = document.getElementById('trains');
+        const updatedEl = document.getElementById('updated-text');
+        const dotEl     = document.getElementById('dot');
+        if (!trainsEl) return;
+
+        dotEl && dotEl.classList.remove('live');
+
+        const apiKey = localStorage.getItem(KEY_STORE) || '';
+
+        const url = `https://www.rejseplanen.dk/api/departureBoard` +
+            `?accessId=${encodeURIComponent(apiKey)}` +
+            `&id=${STATION_ID}` +
+            `&maxJourneys=40` +
+            `&useTrain=1&useBus=0&useMetro=0` +
+            `&format=json` +
+            `&duration=120`;
 
         try {
-            const resp = await fetch('/api/departures');
+            const resp = await fetch(url);
+            if (resp.status === 401 || resp.status === 403) {
+                localStorage.removeItem(KEY_STORE);
+                renderSetup();
+                document.getElementById('keyInput').placeholder = 'Ugyldig nøgle — prøv igen';
+                return;
+            }
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
             const data = await resp.json();
-
-            if (data.error) throw new Error(data.error);
-
             const raw = data?.DepartureBoard?.Departure;
             if (!raw) throw new Error('Uventet svar fra API');
 
@@ -328,29 +388,27 @@
                 .filter(d => d.direction && d.direction.includes(DIRECTION))
                 .slice(0, 2);
 
-            if (deps.length === 0) {
-                trainsEl.innerHTML = '<div class="error-msg">Ingen afgange mod Helsingør fundet i de næste 2 timer.</div>';
-            } else {
-                trainsEl.innerHTML = deps.map((d, i) => renderCard(d, i)).join('');
-            }
+            trainsEl.innerHTML = deps.length
+                ? deps.map((d, i) => renderCard(d, i)).join('')
+                : '<div class="error-msg">Ingen afgange mod Helsingør de næste 2 timer.</div>';
 
             const now = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            updatedEl.textContent = `Sidst opdateret ${now}`;
-            dotEl.classList.add('live');
+            if (updatedEl) updatedEl.textContent = `Sidst opdateret ${now}`;
+            if (dotEl) dotEl.classList.add('live');
 
         } catch (err) {
-            trainsEl.innerHTML = `
-                <div class="error-msg">
-                    ${err.message}<br><br>
-                    Start serveren med:<br>
-                    <code>REJSEPLANEN_API_KEY=din_nøgle python3 server.py</code>
-                </div>`;
-            updatedEl.textContent = 'Fejl';
+            if (trainsEl) trainsEl.innerHTML = `<div class="error-msg">${err.message}</div>`;
         }
     }
 
-    fetchDepartures();
-    setInterval(fetchDepartures, REFRESH_MS);
+    // Boot
+    if (localStorage.getItem(KEY_STORE)) {
+        renderBoard();
+        fetchDepartures();
+        setInterval(fetchDepartures, REFRESH_MS);
+    } else {
+        renderSetup();
+    }
 </script>
 </body>
 </html>
